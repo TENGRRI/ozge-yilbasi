@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutlu Yıllar Özge — 2027</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (Türkçe karakter destekli latin-ext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap&subset=latin-ext"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Genel Sayfa Stilleri */
+    :root {
+      --font-script: 'Edwardian Script ITC', 'Great Vibes', cursive;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: var(--font-script);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Arka Plan Kar / Yıldız Tozu Canvas'ı */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ana İçerik Katmanı */
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Fotoğraf Kartı Zarif Hover Efekti */
+    .photo-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 45px -15px rgba(255, 255, 255, 0.16);
+    }
+
+    /* Tıklama / Dokunma Kalp Animasyonu */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      will-change: transform, opacity;
+      animation: floatUpAndFade var(--duration, 1.8s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUpAndFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35) rotate(var(--rot-start, 0deg));
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translate(calc(var(--drift-x, 0px) * 0.25), -22px) scale(var(--scale-peak, 1.1)) rotate(var(--rot-mid, 6deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(var(--drift-x, 0px), var(--rise-y, -135px)) scale(var(--scale-end, 0.85)) rotate(var(--rot-end, -8deg));
+      }
+    }
+
+    /* Cevap Yazısı Belirme Animasyonu */
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .answer-reveal {
+      animation: fadeInScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kaçan Hayır Butonu Geçişi */
+    .runaway-btn {
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col antialiased">
+  <!-- Arka Plan Kar & Yıldız Tozu Efekti -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ana İçerik -->
+  <main class="content-layer flex-1 flex flex-col items-center w-full max-w-4xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-24 sm:pb-32 text-center">
+    <!-- 1. Üst Bölüm (Hero): Yıl Rozeti, Başlık ve Mesaj -->
+    <header class="w-full max-w-2xl mx-auto mb-14 sm:mb-20">
+      <!-- 2027 Rozeti -->
+      <div class="inline-block px-6 py-1 mb-5 rounded-full border border-white/30 bg-white/5 backdrop-blur-sm">
+        <span class="text-2xl sm:text-3xl tracking-widest text-white/95">2027</span>
+      </div>
+
+      <!-- Ana Başlık -->
+      <h1 class="text-6xl sm:text-7xl md:text-8xl font-normal leading-tight text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.2)] mb-7">
+        Mutlu Yıllar Özge
+      </h1>
+
+      <!-- Yılbaşı Mesajı -->
+      <p class="text-3xl sm:text-4xl md:text-[2.6rem] leading-snug text-white/90 px-2">
+        Aşağı yukarı her arkadaşıma yılbaşında bir şeyler yaptım. Sana yapmasam olmazdı. Mutlu yıllar.
+      </p>
+    </header>
+
+    <!-- 2. Fotoğraf Bölümü (Altyazısız, Temiz Portre Kartları) -->
+    <section
+      aria-label="Fotoğraflarımız"
+      class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-3xl mx-auto"
+    >
+      <!-- Fotoğraf 1 -->
+      <div class="photo-card rounded-2xl border border-white/30 bg-white/[0.02] p-2.5 sm:p-3 shadow-[0_10px_35px_-12px_rgba(255,255,255,0.12)]">
+        <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-neutral-950 border border-white/10">
+          <img
+            src="20261102_212020.jpg"
+            alt="Özge ile Fotoğraf 1"
+            class="w-full h-full object-cover object-center"
+            onerror="this.src='https://placehold.co/600x800/0a0a0a/ffffff?text=20261102_212020.jpg'"
+          />
+        </div>
+      </div>
+
+      <!-- Fotoğraf 2 -->
+      <div class="photo-card rounded-2xl border border-white/30 bg-white/[0.02] p-2.5 sm:p-3 shadow-[0_10px_35px_-12px_rgba(255,255,255,0.12)]">
+        <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-neutral-950 border border-white/10">
+          <img
+            src="20261102_212018.jpg"
+            alt="Özge ile Fotoğraf 2"
+            class="w-full h-full object-cover object-center"
+            onerror="this.src='https://placehold.co/600x800/0a0a0a/ffffff?text=20261102_212018.jpg'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Aşağı Kaydırınca Gelen Etkileşimli Soru Bölümü -->
+    <section
+      id="question-section"
+      aria-label="Yılbaşı Sorusu"
+      class="w-full max-w-2xl mx-auto mt-28 sm:mt-36 pt-12 pb-16 px-4 flex flex-col items-center justify-center min-h-[40vh]"
+    >
+      <!-- İnce Zarif Ayırıcı Çizgi -->
+      <div class="w-24 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent mb-12"></div>
+
+      <!-- Soru Metni -->
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-normal leading-snug text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.16)] mb-10">
+        2027 boyu tavlada karım olmaya devam edecek misin?
+      </h2>
+
+      <!-- Butonlar Konteyneri -->
+      <div id="buttons-container" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+        <!-- Evet Butonu -->
+        <button
+          id="btn-yes"
+          type="button"
+          class="px-10 py-3 rounded-full border border-white/70 bg-white text-black text-3xl sm:text-4xl leading-none tracking-wide shadow-[0_0_25px_rgba(255,255,255,0.22)] hover:scale-105 hover:bg-neutral-100 active:scale-95 transition-all duration-200 cursor-pointer"
+        >
+          Evet
+        </button>
+
+        <!-- Kaçan Hayır Butonu -->
+        <button
+          id="btn-no"
+          type="button"
+          class="runaway-btn px-10 py-3 rounded-full border border-white/40 bg-black/80 text-white text-3xl sm:text-4xl leading-none tracking-wide backdrop-blur-sm hover:border-white/70 cursor-pointer"
+        >
+          Hayır
+        </button>
+      </div>
+
+      <!-- Evet'e Basınca Görünecek Mesaj -->
+      <p
+        id="yes-response"
+        class="hidden text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.28)] mt-4"
+      >
+        Bu kadar istediğini bilmiyordum.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. ARKA PLAN MİNİMALİST KAR / YILDIZ TOZU ANİMASYONU
+         ========================================================= */
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      /**
+       * Canvas boyutunu ekran ölçüsüne göre günceller.
+       */
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+      }
+
+      /**
+       * Ekran genişliğine uygun sayıda zarif kar/yıldız parçacığı oluşturur.
+       */
+      function initParticles() {
+        const count = Math.min(85, Math.max(35, Math.floor((width * height) / 18000)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.6 + 0.4,
+            speedY: Math.random() * 0.45 + 0.18,
+            speedX: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.55 + 0.15,
+            twinkleSpeed: Math.random() * 0.015 + 0.005,
+            twinklePhase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      /**
+       * Kar/yıldız tozu animasyon döngüsü.
+       */
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.twinklePhase += p.twinkleSpeed;
+
+          if (p.y > height + 5) {
+            p.y = -5;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 5) p.x = -5;
+          if (p.x < -5) p.x = width + 5;
+
+          const currentAlpha = Math.max(0.08, p.alpha + Math.sin(p.twinklePhase) * 0.2);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${currentAlpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateSnow);
+      }
+
+      /* =========================================================
+         2. TIKLAMA / DOKUNMA İLE KALP ÇIKARMA EFEKTİ
+         ========================================================= */
+
+      /**
+       * Tek bir SVG kalp elementi oluşturur ve belirtilen koordinatta oynatır.
+       * @param {number} x - Yatay koordinat (px)
+       * @param {number} y - Dikey koordinat (px)
+       * @param {boolean} isCelebration - Kutlama patlaması mı?
+       */
+      function createHeart(x, y, isCelebration = false) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+
+        const isRed = Math.random() < (isCelebration ? 0.65 : 0.55);
+        const fillColor = isRed ? '#ff4d6d' : '#ffffff';
+        const glowColor = isRed
+          ? 'drop-shadow(0 0 8px rgba(255, 77, 109, 0.8))'
+          : 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.75))';
+
+        const size = isCelebration
+          ? Math.floor(Math.random() * 18) + 20
+          : Math.floor(Math.random() * 14) + 18;
+        const offsetX = (Math.random() - 0.5) * (isCelebration ? 140 : 28);
+        const offsetY = (Math.random() - 0.5) * (isCelebration ? 60 : 18);
+        const driftX = (Math.random() - 0.5) * (isCelebration ? 180 : 90);
+        const riseY = -(Math.random() * (isCelebration ? 140 : 80) + 100);
+        const duration = (Math.random() * 0.8 + (isCelebration ? 1.6 : 1.4)).toFixed(2);
+        const rotStart = Math.floor((Math.random() - 0.5) * 24);
+        const rotMid = Math.floor((Math.random() - 0.5) * 30);
+        const rotEnd = Math.floor((Math.random() - 0.5) * 38);
+
+        heart.style.left = `${x + offsetX}px`;
+        heart.style.top = `${y + offsetY}px`;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.filter = glowColor;
+
+        heart.style.setProperty('--drift-x', `${driftX.toFixed(1)}px`);
+        heart.style.setProperty('--rise-y', `${riseY.toFixed(1)}px`);
+        heart.style.setProperty('--duration', `${duration}s`);
+        heart.style.setProperty('--rot-start', `${rotStart}deg`);
+        heart.style.setProperty('--rot-mid', `${rotMid}deg`);
+        heart.style.setProperty('--rot-end', `${rotEnd}deg`);
+        heart.style.setProperty('--scale-peak', (Math.random() * 0.35 + 0.95).toFixed(2));
+        heart.style.setProperty('--scale-end', (Math.random() * 0.25 + 0.65).toFixed(2));
+
+        heart.innerHTML = `
+          <svg viewBox="0 0 24 24" width="100%" height="100%" fill="${fillColor}" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+
+        document.body.appendChild(heart);
+
+        heart.addEventListener('animationend', () => {
+          heart.remove();
+        });
+      }
+
+      /**
+       * Ekranda tıklanan/dokunulan noktadan kalpler fırlatır.
+       * Butonlara basmayı engellemez.
+       * @param {PointerEvent} event
+       */
+      function spawnHeartBurst(event) {
+        const x = event.clientX;
+        const y = event.clientY;
+        const count = Math.floor(Math.random() * 3) + 3; // 3-5 kalp
+
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            createHeart(x, y, false);
+          }, i * 45);
+        }
+      }
+
+      document.addEventListener('pointerdown', spawnHeartBurst, { passive: true });
+
+      /* =========================================================
+         3. ETKİLEŞİMLİ TAVLA SORUSU (EVET & KAÇAN HAYIR BUTONU)
+         ========================================================= */
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const buttonsContainer = document.getElementById('buttons-container');
+      const yesResponse = document.getElementById('yes-response');
+
+      /**
+       * "Hayır" butonunu viewport sınırları içinde rastgele güvenli bir konuma ışınlar.
+       */
+      function moveNoButtonRandomly(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+
+        const padding = 20;
+        const rect = btnNo.getBoundingClientRect();
+        const btnWidth = rect.width || 130;
+        const btnHeight = rect.height || 56;
+
+        const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+        const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+        // Mevcut konuma çok yakın düşmemesi için birkaç deneme yap
+        let randomX = padding;
+        let randomY = padding;
+        for (let attempt = 0; attempt < 6; attempt++) {
+          randomX = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+          randomY = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+          const dist = Math.hypot(randomX - rect.left, randomY - rect.top);
+          if (dist > 90) break;
+        }
+
+        // İlk kez kaçıyorsa fixed konumlandırmaya geç
+        btnNo.style.position = 'fixed';
+        btnNo.style.zIndex = '50';
+        btnNo.style.margin = '0';
+        btnNo.style.left = `${randomX}px`;
+        btnNo.style.top = `${randomY}px`;
+      }
+
+      // Hem masaüstü tıklama hem mobil dokunma anında Hayır butonunu kaçır
+      btnNo.addEventListener('pointerdown', moveNoButtonRandomly);
+      btnNo.addEventListener('click', moveNoButtonRandomly);
+
+      // Ekran boyutu değişirse kaçmış olan Hayır butonunu görünür alanda tut
+      window.addEventListener('resize', () => {
+        if (btnNo.style.position === 'fixed' && !btnNo.classList.contains('hidden')) {
+          const padding = 20;
+          const rect = btnNo.getBoundingClientRect();
+          const clampedX = Math.min(Math.max(padding, rect.left), Math.max(padding, window.innerWidth - rect.width - padding));
+          const clampedY = Math.min(Math.max(padding, rect.top), Math.max(padding, window.innerHeight - rect.height - padding));
+          btnNo.style.left = `${clampedX}px`;
+          btnNo.style.top = `${clampedY}px`;
+        }
+      });
+
+      /**
+       * "Evet" butonuna basıldığında mesajı gösterir, butonları gizler ve kalp patlaması başlatır.
+       */
+      btnYes.addEventListener('click', (event) => {
+        // Butonları ve kaçan Hayır butonunu gizle
+        buttonsContainer.classList.add('hidden');
+        btnNo.classList.add('hidden');
+
+        // Cevap mesajını animasyonla göster
+        yesResponse.classList.remove('hidden');
+        yesResponse.classList.add('answer-reveal');
+
+        // Kutlama amaçlı bolca kalp patlat
+        const centerX = event.clientX || window.innerWidth / 2;
+        const centerY = event.clientY || window.innerHeight / 2;
+
+        for (let i = 0; i < 24; i++) {
+          setTimeout(() => {
+            createHeart(centerX, centerY, true);
+          }, i * 55);
+        }
+      });
+
+      // Sayfa yüklendiğinde arka plan efektini başlat
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        animateSnow();
+      };
+    })();
+  </script>
+</body>
+</html>
